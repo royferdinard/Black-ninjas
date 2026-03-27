@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Defense Capsule - Threat Detection System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🛡️ DEFENSE CAPSULE - THREAT DETECTION SYSTEM</h1>
+            <div class="status-bar">
+                <div class="status-item">
+                    <span class="label">System Status:</span>
+                    <span id="systemStatus" class="status active">ACTIVE</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Threat Level:</span>
+                    <span id="threatLevel" class="threat-low">LOW</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Active Threats:</span>
+                    <span id="activeThreatCount" class="count">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Radar/Detection Canvas -->
+            <div class="radar-section">
+                <h2>📡 RADAR DISPLAY</h2>
+                <canvas id="radarCanvas" width="600" height="600"></canvas>
+                <div class="radar-controls">
+                    <button id="toggleRadar" class="btn btn-primary">Radar: ON</button>
+                    <button id="toggleThreats" class="btn btn-secondary">Generate Threats</button>
+                    <button id="clearThreats" class="btn btn-danger">Clear All</button>
+                </div>
+            </div>
+
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <h2>⚙️ DEFENSE SYSTEMS</h2>
+                
+                <!-- System Controls -->
+                <div class="system-group">
+                    <h3>System Controls</h3>
+                    <div class="toggle-group">
+                        <label>
+                            <input type="checkbox" id="aiSystem" checked>
+                            <span>AI Detection System</span>
+                        </label>
+                        <label>
+                            <input type="checkbox" id="missileLaunch" checked>
+                            <span>Missile Launch System</span>
+                        </label>
+                        <label>
+                            <input type="checkbox" id="shieldSystem" checked>
+                            <span>Energy Shield</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Detection Range Controls -->
+                <div class="system-group">
+                    <h3>Detection Parameters</h3>
+                    <div class="slider-group">
+                        <label>External Detection Range: <span id="extRangeValue">5000</span> km</label>
+                        <input type="range" id="extRange" min="2000" max="10000" value="5000" step="100">
+                    </div>
+                    <div class="slider-group">
+                        <label>Internal Detection Range: <span id="intRangeValue">2000</span> km</label>
+                        <input type="range" id="intRange" min="500" max="5000" value="2000" step="100">
+                    </div>
+                </div>
+
+                <!-- Threat Classification -->
+                <div class="system-group">
+                    <h3>Threat Classification</h3>
+                    <div class="threat-filter">
+                        <label>
+                            <input type="checkbox" class="threat-checkbox" data-type="plane" checked>
+                            <span class="threat-badge plane">✈️ Aircraft</span>
+                        </label>
+                        <label>
+                            <input type="checkbox" class="threat-checkbox" data-type="drone" checked>
+                            <span class="threat-badge drone">🚁 Drone</span>
+                        </label>
+                        <label>
+                            <input type="checkbox" class="threat-checkbox" data-type="missile" checked>
+                            <span class="threat-badge missile">🚀 Missile</span>
+                        </label>
+                        <label>
+                            <input type="checkbox" class="threat-checkbox" data-type="nuclear" checked>
+                            <span class="threat-badge nuclear">☢️ Nuclear</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Defense Actions -->
+                <div class="system-group">
+                    <h3>Defense Actions</h3>
+                    <button id="engageAll" class="btn btn-danger" style="width: 100%; margin-bottom: 8px;">ENGAGE ALL THREATS</button>
+                    <button id="activateShield" class="btn btn-warning" style="width: 100%; margin-bottom: 8px;">ACTIVATE SHIELD</button>
+                    <button id="launchEMP" class="btn btn-secondary" style="width: 100%;">LAUNCH EMP BLAST</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Threat Details Panel -->
+        <div class="threat-details">
+            <h2>📊 DETECTED THREATS</h2>
+            <div id="threatList" class="threat-list">
+                <p class="no-threats">No active threats detected</p>
+            </div>
+        </div>
+
+        <!-- Alert Log -->
+        <div class="alert-log">
+            <h2>📋 SYSTEM LOG</h2>
+            <div id="alertLog" class="log-content">
+                <div class="log-entry">System initialized and ready for operations</div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Defense System v1.0 | Last Update: <span id="lastUpdate">00:00:00</span> | 🟢 All Systems Operational</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
